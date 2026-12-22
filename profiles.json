@@ -1,0 +1,1978 @@
+{
+  "T40": [
+    {
+      "key": "kWhDmd",
+      "a": 302,
+      "w": 2,
+      "exp": 2,
+      "unit": "kWh"
+    },
+    {
+      "key": "kWhSup",
+      "a": 304,
+      "w": 2,
+      "exp": 2,
+      "unit": "kWh"
+    },
+    {
+      "key": "kWTot",
+      "a": 296,
+      "w": 1,
+      "exp": 0,
+      "unit": "kW"
+    },
+    {
+      "key": "kVATot",
+      "a": 298,
+      "w": 1,
+      "exp": 0,
+      "unit": "kVA"
+    },
+    {
+      "key": "BkrTr",
+      "a": 263,
+      "bit": 7
+    },
+    {
+      "key": "BkrChaTm",
+      "a": 353,
+      "w": 1,
+      "exp": -1,
+      "unit": "s"
+    },
+    {
+      "key": "CtlFlt",
+      "a": 263,
+      "bit": 11
+    },
+    {
+      "key": "SumI202",
+      "a": 658,
+      "w": 2,
+      "exp": 0,
+      "unit": "kA^2"
+    },
+    {
+      "key": "SumI21040",
+      "a": 664,
+      "w": 2,
+      "exp": 0,
+      "unit": "kA^2"
+    },
+    {
+      "key": "SumI225",
+      "a": 660,
+      "w": 2,
+      "exp": 0,
+      "unit": "kA^2"
+    },
+    {
+      "key": "SumI2510",
+      "a": 662,
+      "w": 2,
+      "exp": 0,
+      "unit": "kA^2"
+    },
+    {
+      "key": "SumI240",
+      "a": 666,
+      "w": 2,
+      "exp": 0,
+      "unit": "kA^2"
+    },
+    {
+      "key": "Ia",
+      "a": 275,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Trip_Ia",
+      "a": 596,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Ib",
+      "a": 276,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Trip_Ib",
+      "a": 598,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Ic",
+      "a": 277,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Trip_Ic",
+      "a": 600,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Ig",
+      "a": 279,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Trip_Ig",
+      "a": 602,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "DataLos1",
+      "a": 256,
+      "bit": 14
+    },
+    {
+      "key": "DataLos2",
+      "a": 256,
+      "bit": 10
+    },
+    {
+      "key": "DmdIa",
+      "a": 280,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "DmdIb",
+      "a": 281,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "DmdIc",
+      "a": 282,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "ReqRst",
+      "a": 263,
+      "bit": 7
+    },
+    {
+      "key": "RcdMake",
+      "a": 263,
+      "bit": 10
+    },
+    {
+      "key": "RcdInh",
+      "a": 263,
+      "bit": 12
+    },
+    {
+      "key": "ExTr1",
+      "a": 264,
+      "bit": 2
+    },
+    {
+      "key": "ExTr2",
+      "a": 264,
+      "bit": 3
+    },
+    {
+      "key": "ExTr3",
+      "a": 264,
+      "bit": 4
+    },
+    {
+      "key": "Hz",
+      "a": 295,
+      "w": 1,
+      "exp": -2,
+      "unit": "Hz"
+    },
+    {
+      "key": "Ind1",
+      "a": 270,
+      "bit": 1
+    },
+    {
+      "key": "Ind2",
+      "a": 270,
+      "bit": 2
+    },
+    {
+      "key": "Ind3",
+      "a": 270,
+      "bit": 3
+    },
+    {
+      "key": "Ind4",
+      "a": 270,
+      "bit": 4
+    },
+    {
+      "key": "Ind5",
+      "a": 270,
+      "bit": 5
+    },
+    {
+      "key": "Ind6",
+      "a": 270,
+      "bit": 6
+    },
+    {
+      "key": "Ind7",
+      "a": 270,
+      "bit": 7
+    },
+    {
+      "key": "Ind8",
+      "a": 270,
+      "bit": 8
+    },
+    {
+      "key": "Ind9",
+      "a": 270,
+      "bit": 9
+    },
+    {
+      "key": "MatchFlt",
+      "a": 263,
+      "bit": 9
+    },
+    {
+      "key": "NegSeqVi",
+      "a": 294,
+      "w": 1,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "NotSyn",
+      "a": 256,
+      "bit": 13
+    },
+    {
+      "key": "BkrOpCnt",
+      "a": 351,
+      "w": 1,
+      "exp": 0,
+      "unit": ""
+    },
+    {
+      "key": "NumStr",
+      "a": 363,
+      "w": 1,
+      "exp": 0,
+      "unit": ""
+    },
+    {
+      "key": "BkrOpTm",
+      "a": 352,
+      "w": 1,
+      "exp": 0,
+      "unit": "ms"
+    },
+    {
+      "key": "DigOut1",
+      "a": 269,
+      "bit": 0
+    },
+    {
+      "key": "DigOut2",
+      "a": 269,
+      "bit": 1
+    },
+    {
+      "key": "DigOut3",
+      "a": 269,
+      "bit": 2
+    },
+    {
+      "key": "DigOut4",
+      "a": 269,
+      "bit": 3
+    },
+    {
+      "key": "PkDmdkW",
+      "a": 299,
+      "w": 1,
+      "exp": 0,
+      "unit": "kW"
+    },
+    {
+      "key": "PkDmdIa",
+      "a": 283,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "PkDmdIb",
+      "a": 284,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "PkDmdIc",
+      "a": 285,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "PkDmdkVAr",
+      "a": 300,
+      "w": 1,
+      "exp": 0,
+      "unit": "kVAr"
+    },
+    {
+      "key": "PosSeqVolt",
+      "a": 293,
+      "w": 1,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "PFTot",
+      "a": 301,
+      "w": 1,
+      "exp": -2,
+      "unit": ""
+    },
+    {
+      "key": "Prot27S",
+      "a": 258,
+      "bit": 2
+    },
+    {
+      "key": "Prot27S_2",
+      "a": 258,
+      "bit": 3
+    },
+    {
+      "key": "Prot46",
+      "a": 257,
+      "bit": 11
+    },
+    {
+      "key": "Prot46_2",
+      "a": 257,
+      "bit": 12
+    },
+    {
+      "key": "Prot47",
+      "a": 259,
+      "bit": 4
+    },
+    {
+      "key": "Prot5051_1",
+      "a": 257,
+      "bit": 0
+    },
+    {
+      "key": "Prot5051_2",
+      "a": 257,
+      "bit": 1
+    },
+    {
+      "key": "Prot5051_3",
+      "a": 257,
+      "bit": 2
+    },
+    {
+      "key": "Prot5051_4",
+      "a": 257,
+      "bit": 3
+    },
+    {
+      "key": "Prot50BF",
+      "a": 259,
+      "bit": 6
+    },
+    {
+      "key": "Prot5051N_1",
+      "a": 257,
+      "bit": 4
+    },
+    {
+      "key": "Prot5051N_2",
+      "a": 257,
+      "bit": 5
+    },
+    {
+      "key": "Prot5051N_3",
+      "a": 257,
+      "bit": 6
+    },
+    {
+      "key": "Prot5051N_4",
+      "a": 257,
+      "bit": 7
+    },
+    {
+      "key": "Prot59",
+      "a": 258,
+      "bit": 5
+    },
+    {
+      "key": "Prot59_2",
+      "a": 258,
+      "bit": 6
+    },
+    {
+      "key": "Prot59N",
+      "a": 258,
+      "bit": 7
+    },
+    {
+      "key": "Prot59N_2",
+      "a": 258,
+      "bit": 8
+    },
+    {
+      "key": "Prot81H",
+      "a": 258,
+      "bit": 9
+    },
+    {
+      "key": "Prot81H_2",
+      "a": 258,
+      "bit": 10
+    },
+    {
+      "key": "Prot81L",
+      "a": 258,
+      "bit": 11
+    },
+    {
+      "key": "Prot81L_2",
+      "a": 258,
+      "bit": 12
+    },
+    {
+      "key": "Prot81L_3",
+      "a": 258,
+      "bit": 13
+    },
+    {
+      "key": "Prot81L_4",
+      "a": 258,
+      "bit": 14
+    },
+    {
+      "key": "kVArhDmd",
+      "a": 306,
+      "w": 2,
+      "exp": 2,
+      "unit": "kVArh"
+    },
+    {
+      "key": "kVArhSup",
+      "a": 308,
+      "w": 2,
+      "exp": 2,
+      "unit": "kVArh"
+    },
+    {
+      "key": "kVArTot",
+      "a": 297,
+      "w": 1,
+      "exp": 0,
+      "unit": "kVAr"
+    },
+    {
+      "key": "AutoRecUn",
+      "a": 263,
+      "bit": 2
+    },
+    {
+      "key": "BkrLoc",
+      "a": 263,
+      "bit": 6
+    },
+    {
+      "key": "I0Sum",
+      "a": 278,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "ResV0",
+      "a": 292,
+      "w": 1,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "OpHrsCnt",
+      "a": 354,
+      "w": 1,
+      "exp": 0,
+      "unit": "h"
+    },
+    {
+      "key": "BlkInd1",
+      "a": 263,
+      "bit": 4
+    },
+    {
+      "key": "ProGrp1",
+      "a": 256,
+      "bit": 7
+    },
+    {
+      "key": "ProGrp2",
+      "a": 256,
+      "bit": 6
+    },
+    {
+      "key": "StrInhTm",
+      "a": 362,
+      "w": 1,
+      "exp": 0,
+      "unit": "min"
+    },
+    {
+      "key": "StrI",
+      "a": 361,
+      "w": 1,
+      "exp": 0,
+      "unit": "A"
+    },
+    {
+      "key": "StrTm",
+      "a": 360,
+      "w": 1,
+      "exp": -1,
+      "unit": "s"
+    },
+    {
+      "key": "CTFlt",
+      "a": 259,
+      "bit": 9
+    },
+    {
+      "key": "ThmCap",
+      "a": 356,
+      "w": 1,
+      "exp": 0,
+      "unit": "%"
+    },
+    {
+      "key": "ThmProtInh",
+      "a": 263,
+      "bit": 13
+    },
+    {
+      "key": "ThmAlm",
+      "a": 264,
+      "bit": 1
+    },
+    {
+      "key": "ThmTr",
+      "a": 264,
+      "bit": 0
+    },
+    {
+      "key": "TmLos",
+      "a": 256,
+      "bit": 12
+    },
+    {
+      "key": "SumI2",
+      "a": 350,
+      "w": 1,
+      "exp": 0,
+      "unit": "kA^2"
+    },
+    {
+      "key": "Vab",
+      "a": 286,
+      "w": 1,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "Van",
+      "a": 289,
+      "w": 1,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "Vbc",
+      "a": 287,
+      "w": 1,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "Vbn",
+      "a": 290,
+      "w": 1,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "Vca",
+      "a": 288,
+      "w": 1,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "Vcn",
+      "a": 291,
+      "w": 1,
+      "exp": 0,
+      "unit": "V"
+    }
+  ],
+  "S40": [
+    {
+      "key": "kWhDmd",
+      "a": 302,
+      "w": 2,
+      "exp": 2,
+      "unit": "kWh"
+    },
+    {
+      "key": "kWhSup",
+      "a": 304,
+      "w": 2,
+      "exp": 2,
+      "unit": "kWh"
+    },
+    {
+      "key": "kWTot",
+      "a": 296,
+      "w": 1,
+      "exp": 0,
+      "unit": "kW"
+    },
+    {
+      "key": "kVATot",
+      "a": 298,
+      "w": 1,
+      "exp": 0,
+      "unit": "kVA"
+    },
+    {
+      "key": "BkrTr",
+      "a": 263,
+      "bit": 7
+    },
+    {
+      "key": "BkrChaTm",
+      "a": 353,
+      "w": 1,
+      "exp": -1,
+      "unit": "s"
+    },
+    {
+      "key": "CtlFlt",
+      "a": 263,
+      "bit": 11
+    },
+    {
+      "key": "SumI202",
+      "a": 658,
+      "w": 2,
+      "exp": 0,
+      "unit": "kA^2"
+    },
+    {
+      "key": "SumI21040",
+      "a": 664,
+      "w": 2,
+      "exp": 0,
+      "unit": "kA^2"
+    },
+    {
+      "key": "SumI225",
+      "a": 660,
+      "w": 2,
+      "exp": 0,
+      "unit": "kA^2"
+    },
+    {
+      "key": "SumI2510",
+      "a": 662,
+      "w": 2,
+      "exp": 0,
+      "unit": "kA^2"
+    },
+    {
+      "key": "SumI240",
+      "a": 666,
+      "w": 2,
+      "exp": 0,
+      "unit": "kA^2"
+    },
+    {
+      "key": "Ia",
+      "a": 275,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Trip_Ia",
+      "a": 596,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Ib",
+      "a": 276,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Trip_Ib",
+      "a": 598,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Ic",
+      "a": 277,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Trip_Ic",
+      "a": 600,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Ig",
+      "a": 279,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Trip_Ig",
+      "a": 602,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "DataLos1",
+      "a": 256,
+      "bit": 14
+    },
+    {
+      "key": "DataLos2",
+      "a": 256,
+      "bit": 10
+    },
+    {
+      "key": "DmdIa",
+      "a": 280,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "DmdIb",
+      "a": 281,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "DmdIc",
+      "a": 282,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "ReqRst",
+      "a": 263,
+      "bit": 7
+    },
+    {
+      "key": "RcdMake",
+      "a": 263,
+      "bit": 10
+    },
+    {
+      "key": "RcdInh",
+      "a": 263,
+      "bit": 12
+    },
+    {
+      "key": "ExTr1",
+      "a": 264,
+      "bit": 2
+    },
+    {
+      "key": "ExTr2",
+      "a": 264,
+      "bit": 3
+    },
+    {
+      "key": "ExTr3",
+      "a": 264,
+      "bit": 4
+    },
+    {
+      "key": "Hz",
+      "a": 295,
+      "w": 1,
+      "exp": -2,
+      "unit": "Hz"
+    },
+    {
+      "key": "Ind1",
+      "a": 270,
+      "bit": 1
+    },
+    {
+      "key": "Ind2",
+      "a": 270,
+      "bit": 2
+    },
+    {
+      "key": "Ind3",
+      "a": 270,
+      "bit": 3
+    },
+    {
+      "key": "Ind4",
+      "a": 270,
+      "bit": 4
+    },
+    {
+      "key": "Ind5",
+      "a": 270,
+      "bit": 5
+    },
+    {
+      "key": "Ind6",
+      "a": 270,
+      "bit": 6
+    },
+    {
+      "key": "Ind7",
+      "a": 270,
+      "bit": 7
+    },
+    {
+      "key": "Ind8",
+      "a": 270,
+      "bit": 8
+    },
+    {
+      "key": "Ind9",
+      "a": 270,
+      "bit": 9
+    },
+    {
+      "key": "MatchFlt",
+      "a": 263,
+      "bit": 9
+    },
+    {
+      "key": "NegSeqVi",
+      "a": 294,
+      "w": 1,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "NotSyn",
+      "a": 256,
+      "bit": 13
+    },
+    {
+      "key": "BkrOpCnt",
+      "a": 351,
+      "w": 1,
+      "exp": 0,
+      "unit": ""
+    },
+    {
+      "key": "NumStr",
+      "a": 363,
+      "w": 1,
+      "exp": 0,
+      "unit": ""
+    },
+    {
+      "key": "BkrOpTm",
+      "a": 352,
+      "w": 1,
+      "exp": 0,
+      "unit": "ms"
+    },
+    {
+      "key": "DigOut1",
+      "a": 269,
+      "bit": 0
+    },
+    {
+      "key": "DigOut2",
+      "a": 269,
+      "bit": 1
+    },
+    {
+      "key": "DigOut3",
+      "a": 269,
+      "bit": 2
+    },
+    {
+      "key": "DigOut4",
+      "a": 269,
+      "bit": 3
+    },
+    {
+      "key": "PkDmdkW",
+      "a": 299,
+      "w": 1,
+      "exp": 0,
+      "unit": "kW"
+    },
+    {
+      "key": "PkDmdIa",
+      "a": 283,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "PkDmdIb",
+      "a": 284,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "PkDmdIc",
+      "a": 285,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "PkDmdkVAr",
+      "a": 300,
+      "w": 1,
+      "exp": 0,
+      "unit": "kVAr"
+    },
+    {
+      "key": "PosSeqVolt",
+      "a": 293,
+      "w": 1,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "PFTot",
+      "a": 301,
+      "w": 1,
+      "exp": -2,
+      "unit": ""
+    },
+    {
+      "key": "Prot27S",
+      "a": 258,
+      "bit": 2
+    },
+    {
+      "key": "Prot27S_2",
+      "a": 258,
+      "bit": 3
+    },
+    {
+      "key": "Prot46",
+      "a": 257,
+      "bit": 11
+    },
+    {
+      "key": "Prot46_2",
+      "a": 257,
+      "bit": 12
+    },
+    {
+      "key": "Prot47",
+      "a": 259,
+      "bit": 4
+    },
+    {
+      "key": "Prot5051_1",
+      "a": 257,
+      "bit": 0
+    },
+    {
+      "key": "Prot5051_2",
+      "a": 257,
+      "bit": 1
+    },
+    {
+      "key": "Prot5051_3",
+      "a": 257,
+      "bit": 2
+    },
+    {
+      "key": "Prot5051_4",
+      "a": 257,
+      "bit": 3
+    },
+    {
+      "key": "Prot50BF",
+      "a": 259,
+      "bit": 6
+    },
+    {
+      "key": "Prot5051N_1",
+      "a": 257,
+      "bit": 4
+    },
+    {
+      "key": "Prot5051N_2",
+      "a": 257,
+      "bit": 5
+    },
+    {
+      "key": "Prot5051N_3",
+      "a": 257,
+      "bit": 6
+    },
+    {
+      "key": "Prot5051N_4",
+      "a": 257,
+      "bit": 7
+    },
+    {
+      "key": "Prot59",
+      "a": 258,
+      "bit": 5
+    },
+    {
+      "key": "Prot59_2",
+      "a": 258,
+      "bit": 6
+    },
+    {
+      "key": "Prot59N",
+      "a": 258,
+      "bit": 7
+    },
+    {
+      "key": "Prot59N_2",
+      "a": 258,
+      "bit": 8
+    },
+    {
+      "key": "Prot81H",
+      "a": 258,
+      "bit": 9
+    },
+    {
+      "key": "Prot81H_2",
+      "a": 258,
+      "bit": 10
+    },
+    {
+      "key": "Prot81L",
+      "a": 258,
+      "bit": 11
+    },
+    {
+      "key": "Prot81L_2",
+      "a": 258,
+      "bit": 12
+    },
+    {
+      "key": "Prot81L_3",
+      "a": 258,
+      "bit": 13
+    },
+    {
+      "key": "Prot81L_4",
+      "a": 258,
+      "bit": 14
+    },
+    {
+      "key": "kVArhDmd",
+      "a": 306,
+      "w": 2,
+      "exp": 2,
+      "unit": "kVArh"
+    },
+    {
+      "key": "kVArhSup",
+      "a": 308,
+      "w": 2,
+      "exp": 2,
+      "unit": "kVArh"
+    },
+    {
+      "key": "kVArTot",
+      "a": 297,
+      "w": 1,
+      "exp": 0,
+      "unit": "kVAr"
+    },
+    {
+      "key": "AutoRecUn",
+      "a": 263,
+      "bit": 2
+    },
+    {
+      "key": "BkrLoc",
+      "a": 263,
+      "bit": 6
+    },
+    {
+      "key": "I0Sum",
+      "a": 278,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "ResV0",
+      "a": 292,
+      "w": 1,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "OpHrsCnt",
+      "a": 354,
+      "w": 1,
+      "exp": 0,
+      "unit": "h"
+    },
+    {
+      "key": "BlkInd1",
+      "a": 263,
+      "bit": 4
+    },
+    {
+      "key": "ProGrp1",
+      "a": 256,
+      "bit": 7
+    },
+    {
+      "key": "ProGrp2",
+      "a": 256,
+      "bit": 6
+    },
+    {
+      "key": "StrInhTm",
+      "a": 362,
+      "w": 1,
+      "exp": 0,
+      "unit": "min"
+    },
+    {
+      "key": "StrI",
+      "a": 361,
+      "w": 1,
+      "exp": 0,
+      "unit": "A"
+    },
+    {
+      "key": "StrTm",
+      "a": 360,
+      "w": 1,
+      "exp": -1,
+      "unit": "s"
+    },
+    {
+      "key": "CTFlt",
+      "a": 259,
+      "bit": 9
+    },
+    {
+      "key": "ThmCap",
+      "a": 356,
+      "w": 1,
+      "exp": 0,
+      "unit": "%"
+    },
+    {
+      "key": "ThmProtInh",
+      "a": 263,
+      "bit": 13
+    },
+    {
+      "key": "ThmAlm",
+      "a": 264,
+      "bit": 1
+    },
+    {
+      "key": "ThmTr",
+      "a": 264,
+      "bit": 0
+    },
+    {
+      "key": "TmLos",
+      "a": 256,
+      "bit": 12
+    },
+    {
+      "key": "SumI2",
+      "a": 350,
+      "w": 1,
+      "exp": 0,
+      "unit": "kA^2"
+    },
+    {
+      "key": "Vab",
+      "a": 286,
+      "w": 1,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "Van",
+      "a": 289,
+      "w": 1,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "Vbc",
+      "a": 287,
+      "w": 1,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "Vbn",
+      "a": 290,
+      "w": 1,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "Vca",
+      "a": 288,
+      "w": 1,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "Vcn",
+      "a": 291,
+      "w": 1,
+      "exp": 0,
+      "unit": "V"
+    }
+  ],
+  "T87": [
+    {
+      "key": "kWhDmd",
+      "a": 584,
+      "w": 2,
+      "exp": 2,
+      "unit": "kWh"
+    },
+    {
+      "key": "kWhSup",
+      "a": 586,
+      "w": 2,
+      "exp": 2,
+      "unit": "kWh"
+    },
+    {
+      "key": "kWTot",
+      "a": 554,
+      "w": 2,
+      "exp": -1,
+      "unit": "kW"
+    },
+    {
+      "key": "kWa",
+      "a": 566,
+      "w": 2,
+      "exp": -1,
+      "unit": "kW"
+    },
+    {
+      "key": "kWb",
+      "a": 568,
+      "w": 2,
+      "exp": -1,
+      "unit": "kW"
+    },
+    {
+      "key": "kWc",
+      "a": 570,
+      "w": 2,
+      "exp": -1,
+      "unit": "kW"
+    },
+    {
+      "key": "kVATot",
+      "a": 558,
+      "w": 2,
+      "exp": -1,
+      "unit": "kVA"
+    },
+    {
+      "key": "kVAa",
+      "a": 578,
+      "w": 2,
+      "exp": -1,
+      "unit": "kVA"
+    },
+    {
+      "key": "kVAb",
+      "a": 580,
+      "w": 2,
+      "exp": -1,
+      "unit": "kVA"
+    },
+    {
+      "key": "kVAc",
+      "a": 582,
+      "w": 2,
+      "exp": -1,
+      "unit": "kVA"
+    },
+    {
+      "key": "InsAlm",
+      "a": 3227,
+      "bit": 10
+    },
+    {
+      "key": "GasInsTr",
+      "a": 3227,
+      "bit": 11
+    },
+    {
+      "key": "BkrChaTm",
+      "a": 814,
+      "w": 1,
+      "exp": 0,
+      "unit": "s"
+    },
+    {
+      "key": "CtlFlt",
+      "a": 3216,
+      "bit": 1
+    },
+    {
+      "key": "SumI202",
+      "a": 806,
+      "w": 1,
+      "exp": 0,
+      "unit": "kA^2"
+    },
+    {
+      "key": "SumI21040",
+      "a": 809,
+      "w": 1,
+      "exp": 0,
+      "unit": "kA^2"
+    },
+    {
+      "key": "SumI225",
+      "a": 807,
+      "w": 1,
+      "exp": 0,
+      "unit": "kA^2"
+    },
+    {
+      "key": "SumI2510",
+      "a": 808,
+      "w": 1,
+      "exp": 0,
+      "unit": "kA^2"
+    },
+    {
+      "key": "SumI240",
+      "a": 810,
+      "w": 1,
+      "exp": 0,
+      "unit": "kA^2"
+    },
+    {
+      "key": "Ia",
+      "a": 512,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Trip_Ia",
+      "a": 64272,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Ib",
+      "a": 514,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Trip_Ib",
+      "a": 64273,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Ic",
+      "a": 516,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Trip_Ic",
+      "a": 64274,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Ig",
+      "a": 520,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "Trip_Ig",
+      "a": 64275,
+      "w": 1,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "DataLos1",
+      "a": 3215,
+      "bit": 3
+    },
+    {
+      "key": "DataLos2",
+      "a": 3215,
+      "bit": 14
+    },
+    {
+      "key": "DmdIa",
+      "a": 522,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "DmdIb",
+      "a": 524,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "DmdIc",
+      "a": 526,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "ReqRst",
+      "a": 3216,
+      "bit": 4
+    },
+    {
+      "key": "RcdMake",
+      "a": 3219,
+      "bit": 0
+    },
+    {
+      "key": "RcdInh",
+      "a": 3219,
+      "bit": 1
+    },
+    {
+      "key": "BkrESwPos",
+      "a": 3216,
+      "bit": 12
+    },
+    {
+      "key": "ExTr1",
+      "a": 3216,
+      "bit": 3
+    },
+    {
+      "key": "ExTr2",
+      "a": 3216,
+      "bit": 5
+    },
+    {
+      "key": "ExTr3",
+      "a": 3216,
+      "bit": 6
+    },
+    {
+      "key": "Hz",
+      "a": 552,
+      "w": 2,
+      "exp": -2,
+      "unit": "Hz"
+    },
+    {
+      "key": "Ind1",
+      "a": 3108,
+      "bit": 1
+    },
+    {
+      "key": "Ind2",
+      "a": 3108,
+      "bit": 2
+    },
+    {
+      "key": "Ind3",
+      "a": 3108,
+      "bit": 3
+    },
+    {
+      "key": "Ind4",
+      "a": 3108,
+      "bit": 4
+    },
+    {
+      "key": "Ind5",
+      "a": 3108,
+      "bit": 5
+    },
+    {
+      "key": "Ind6",
+      "a": 3108,
+      "bit": 6
+    },
+    {
+      "key": "Ind7",
+      "a": 3108,
+      "bit": 7
+    },
+    {
+      "key": "Ind8",
+      "a": 3108,
+      "bit": 8
+    },
+    {
+      "key": "Ind9",
+      "a": 3108,
+      "bit": 9
+    },
+    {
+      "key": "MatchFlt",
+      "a": 3216,
+      "bit": 0
+    },
+    {
+      "key": "NegSeqVi",
+      "a": 550,
+      "w": 2,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "NotSyn",
+      "a": 3215,
+      "bit": 13
+    },
+    {
+      "key": "BkrOpCnt",
+      "a": 636,
+      "w": 2,
+      "exp": 0,
+      "unit": ""
+    },
+    {
+      "key": "BkrOpTm",
+      "a": 813,
+      "w": 1,
+      "exp": 0,
+      "unit": "ms"
+    },
+    {
+      "key": "DigOut1",
+      "a": 3104,
+      "bit": 0
+    },
+    {
+      "key": "DigOut2",
+      "a": 3104,
+      "bit": 1
+    },
+    {
+      "key": "DigOut3",
+      "a": 3104,
+      "bit": 2
+    },
+    {
+      "key": "DigOut4",
+      "a": 3104,
+      "bit": 3
+    },
+    {
+      "key": "PkDmdkW",
+      "a": 562,
+      "w": 2,
+      "exp": -1,
+      "unit": "kW"
+    },
+    {
+      "key": "PkDmdIa",
+      "a": 528,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "PkDmdIb",
+      "a": 530,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "PkDmdIc",
+      "a": 532,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "PkDmdkVAr",
+      "a": 564,
+      "w": 2,
+      "exp": -1,
+      "unit": "kVAr"
+    },
+    {
+      "key": "PosSeqVolt",
+      "a": 548,
+      "w": 2,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "PFTot",
+      "a": 560,
+      "w": 2,
+      "exp": -2,
+      "unit": ""
+    },
+    {
+      "key": "Prot27S",
+      "a": 3221,
+      "bit": 0
+    },
+    {
+      "key": "Prot27S_2",
+      "a": 3221,
+      "bit": 1
+    },
+    {
+      "key": "Prot46",
+      "a": 3222,
+      "bit": 4
+    },
+    {
+      "key": "Prot46_2",
+      "a": 3222,
+      "bit": 5
+    },
+    {
+      "key": "Prot47",
+      "a": 3222,
+      "bit": 6
+    },
+    {
+      "key": "Prot5051_1",
+      "a": 3220,
+      "bit": 0
+    },
+    {
+      "key": "Prot5051_2",
+      "a": 3220,
+      "bit": 1
+    },
+    {
+      "key": "Prot5051_3",
+      "a": 3220,
+      "bit": 2
+    },
+    {
+      "key": "Prot5051_4",
+      "a": 3220,
+      "bit": 3
+    },
+    {
+      "key": "Prot50BF",
+      "a": 3222,
+      "bit": 15
+    },
+    {
+      "key": "Prot5051N_1",
+      "a": 3220,
+      "bit": 8
+    },
+    {
+      "key": "Prot5051N_2",
+      "a": 3220,
+      "bit": 9
+    },
+    {
+      "key": "Prot5051N_3",
+      "a": 3220,
+      "bit": 10
+    },
+    {
+      "key": "Prot5051N_4",
+      "a": 3220,
+      "bit": 11
+    },
+    {
+      "key": "Prot59",
+      "a": 3221,
+      "bit": 8
+    },
+    {
+      "key": "Prot59_2",
+      "a": 3221,
+      "bit": 9
+    },
+    {
+      "key": "Prot59N",
+      "a": 3221,
+      "bit": 12
+    },
+    {
+      "key": "Prot59N_2",
+      "a": 3221,
+      "bit": 13
+    },
+    {
+      "key": "Prot81H",
+      "a": 3224,
+      "bit": 0
+    },
+    {
+      "key": "Prot81H_2",
+      "a": 3224,
+      "bit": 1
+    },
+    {
+      "key": "Prot81L",
+      "a": 3224,
+      "bit": 2
+    },
+    {
+      "key": "Prot81L_2",
+      "a": 3224,
+      "bit": 3
+    },
+    {
+      "key": "Prot81L_3",
+      "a": 3224,
+      "bit": 4
+    },
+    {
+      "key": "Prot81L_4",
+      "a": 3224,
+      "bit": 5
+    },
+    {
+      "key": "kVArhDmd",
+      "a": 588,
+      "w": 2,
+      "exp": 2,
+      "unit": "kVArh"
+    },
+    {
+      "key": "kVArhSup",
+      "a": 590,
+      "w": 2,
+      "exp": 2,
+      "unit": "kVArh"
+    },
+    {
+      "key": "kVArTot",
+      "a": 556,
+      "w": 2,
+      "exp": -1,
+      "unit": "kVAr"
+    },
+    {
+      "key": "kVAra",
+      "a": 572,
+      "w": 2,
+      "exp": -1,
+      "unit": "kVAr"
+    },
+    {
+      "key": "kVArb",
+      "a": 574,
+      "w": 2,
+      "exp": -1,
+      "unit": "kVAr"
+    },
+    {
+      "key": "kVArc",
+      "a": 576,
+      "w": 2,
+      "exp": -1,
+      "unit": "kVAr"
+    },
+    {
+      "key": "AutoRecUn",
+      "a": 3228,
+      "bit": 8
+    },
+    {
+      "key": "I0Sum",
+      "a": 518,
+      "w": 2,
+      "exp": -1,
+      "unit": "A"
+    },
+    {
+      "key": "ResV0",
+      "a": 546,
+      "w": 2,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "OpHrsCnt",
+      "a": 797,
+      "w": 1,
+      "exp": 0,
+      "unit": "h"
+    },
+    {
+      "key": "BlkInd1",
+      "a": 3217,
+      "bit": 15
+    },
+    {
+      "key": "ProGrp1",
+      "a": 3215,
+      "bit": 5
+    },
+    {
+      "key": "ProGrp2",
+      "a": 3215,
+      "bit": 6
+    },
+    {
+      "key": "ThmCap",
+      "a": 796,
+      "w": 1,
+      "exp": 0,
+      "unit": "%"
+    },
+    {
+      "key": "ThmProtInh",
+      "a": 3228,
+      "bit": 2
+    },
+    {
+      "key": "ThmAlm",
+      "a": 3227,
+      "bit": 8
+    },
+    {
+      "key": "ThmTr",
+      "a": 3227,
+      "bit": 9
+    },
+    {
+      "key": "TmLos",
+      "a": 3215,
+      "bit": 7
+    },
+    {
+      "key": "SumI2",
+      "a": 805,
+      "w": 1,
+      "exp": 0,
+      "unit": "kA^2"
+    },
+    {
+      "key": "Vab",
+      "a": 534,
+      "w": 2,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "Van",
+      "a": 540,
+      "w": 2,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "Vbc",
+      "a": 536,
+      "w": 2,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "Vbn",
+      "a": 542,
+      "w": 2,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "Vca",
+      "a": 538,
+      "w": 2,
+      "exp": 0,
+      "unit": "V"
+    },
+    {
+      "key": "Vcn",
+      "a": 544,
+      "w": 2,
+      "exp": 0,
+      "unit": "V"
+    }
+  ]
+}
