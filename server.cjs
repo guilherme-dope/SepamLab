@@ -27,7 +27,16 @@ function state(id){
 }
 async function action({op,id,cfg,changes}){
   let r=relays.find(t=>t.c.id===id)
-  if(op==='import'||op==='bench'){
+  let skipped=0,added=0
+  if(op==='merge'){
+    const incoming=load(cfg)
+    const available=incoming.filter(x=>!relays.some(y=>x.c.ip===y.c.ip&&x.c.port===y.c.port))
+    added=available.length
+    skipped=incoming.length-added
+    if(relays.length+added>100)throw Error('Limite de 100 relés.')
+    for(const x of available){x.c.enabled=false;relays.push(x)}
+    id=available[0]?.c.id||id
+  }else if(op==='import'||op==='bench'){
     const next=load(op==='bench'?JSON.parse(fs.readFileSync(bench)):cfg)
     await Promise.all(relays.map(x=>x.stop()))
     relays=next
@@ -55,7 +64,7 @@ async function action({op,id,cfg,changes}){
   else if(op==='reset')r.c.words={}
   else throw Error('Ação desconhecida.')
   save()
-  return state(id)
+  return {...state(id),added,skipped}
 }
 const files={'/':['index.html','text/html'],'/app.js':['app.js','text/javascript'],'/style.css':['style.css','text/css']}
 let queue=Promise.resolve()
@@ -71,7 +80,14 @@ const server=http.createServer(async(req,res)=>{
       if(Object.hasOwn(files,p)){const [f,m]=files[p];return send(fs.readFileSync('public/'+f),200,m)}
       if(p==='/profiles')return send(profiles)
       if(p==='/state')return send(state(url.searchParams.get('id')))
-      if(p==='/export'){res.setHeader('Content-Disposition','attachment; filename=sepamlab.json');return send(relays.map(x=>x.c))}
+      if(p==='/export'){
+        const id=url.searchParams.get('id')
+        const items=relays.filter(x=>!id||x.c.id===id)
+        if(id&&!items.length)return send({error:'Dispositivo não encontrado.'},404)
+        const label=id?'-'+items[0].c.name.replace(/[^a-z0-9_-]/gi,'_'):'-bancada'
+        res.setHeader('Content-Disposition','attachment; filename=sepamlab'+label+'.json')
+        return send(items.map(x=>x.c))
+      }
     }
     if(req.method==='POST'&&p==='/api'&&req.headers['content-type']==='application/json'){
       let body=''

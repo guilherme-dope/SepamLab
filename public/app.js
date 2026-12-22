@@ -19,11 +19,11 @@ async function request(url,options){
   if(!response.ok)throw Error(data.error||'Falha no servidor.')
   return data
 }
-async function poll(full=false){
+async function poll(full=false,wanted=id){
   if(busy)return
   const v=++version
   try{
-    const next=await request('/state?id='+id)
+    const next=await request('/state?id='+wanted)
     if(v!==version)return
     $('offline').hidden=true
     const changed=id!==(next.selected?.id||'')
@@ -38,7 +38,8 @@ async function act(op,extra={},msg=''){
     $('popup').close()
     if(id!==data.selected?.id){tab=0;search='';base=0}
     render(data,true)
-    if(msg)toast(msg)
+    if(op==='merge')toast(data.added+' adicionados · '+data.skipped+' já existentes preservados')
+    else if(msg)toast(msg)
   }catch(e){if($('popup').open)$('error').textContent=e.message;else toast(e.message)}
   finally{busy=false}
 }
@@ -121,19 +122,21 @@ function configure(edit){
   }
 }
 function manage(){
-  modal('<h2>Gerenciar bancada</h2><p>'+state.list.length+' dispositivos. Cada par IP e porta tem memória própria.</p><div class="bar"><button type="button" id="allOn" class="primary">Iniciar todos</button><button type="button" id="allOff">Parar todos</button></div><a class="btn" href="/export">Exportar bancada JSON</a><label>Importar bancada<input type="file" id="file" accept=".json"></label>'+(state.bench?'<button type="button" id="bench">Carregar bancada local</button>':'')+'<small>Importar substitui os dispositivos e deixa todos parados. Exporte antes para guardar a bancada atual. Para usar a porta 502, desconecte o Modbus Slave com F4.</small><button type="button" id="cancel">Voltar</button>')
+  modal('<h2>Gerenciar bancada</h2><p>'+state.list.length+' dispositivos. Cada par IP e porta tem memória própria.</p><div class="bar"><button type="button" id="allOn" class="primary">Iniciar todos</button><button type="button" id="allOff">Parar todos</button></div><a class="btn" href="/export">Exportar todos · JSON</a>'+(r?'<a class="btn" href="/export?id='+id+'">Exportar somente '+esc(r.name)+'</a>':'')+'<label>Ao importar JSON<select id="mode"><option value="merge">Adicionar e preservar existentes</option><option value="import">Substituir a bancada</option></select></label><label>Importar dispositivos<input type="file" id="file" accept=".json"></label>'+(state.bench?'<button type="button" id="bench">Carregar bancada local</button>':'')+'<small>Dispositivos importados começam parados. Ao adicionar, IP e porta repetidos são ignorados. Carregar a bancada local substitui a atual. Para usar a porta 502, desconecte o Modbus Slave com F4.</small><button type="button" id="cancel">Voltar</button>')
   $('file').onchange=async e=>{
     try{const cfg=JSON.parse(await e.target.files[0].text())
-    if(confirm('Substituir a bancada atual pela importada?'))act('import',{cfg})}catch{$('error').textContent='Arquivo JSON inválido.'}
+    const mode=$('mode').value
+    if(!Array.isArray(cfg)||!cfg.length)throw Error()
+    if(mode==='merge'||confirm('Substituir a bancada atual por '+cfg.length+' dispositivos?'))act(mode,{cfg})}catch{$('error').textContent='Arquivo JSON inválido.'}
   }
 }
 $('filter').oninput=list
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('#panel'))e.target.parentElement.querySelector('button').click();if(e.key==='Enter'&&e.target.id==='base')$('go').click()})
 document.addEventListener('click',e=>{
   const b=e.target.closest('button')
-  if(!b||!state)return
+  if(!b||!state||busy)return
   const d=b.dataset
-  if(d.id){id=d.id;tab=0;search='';base=0;poll(true);return}
+  if(d.id&&!busy){tab=0;search='';base=0;poll(true,d.id);return}
   if(d.tab!=null||d.metric){tab=Number(d.tab||0);search=d.metric||'';render(state,true);$('panel').scrollTop=0;return}
   if(d.set){
     const s=$('v'+d.set).value.trim().replace(',','.'),value=Number(s)
