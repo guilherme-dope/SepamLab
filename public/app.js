@@ -3,7 +3,7 @@ const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const fmt=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:5})
 const labels={kWTot:'Potência ativa',kVATot:'Potência aparente',kVArTot:'Potência reativa',Ia:'Corrente A',Ib:'Corrente B',Ic:'Corrente C',Ig:'Corrente de terra',Hz:'Frequência',PFTot:'Fator de potência',Vab:'Tensão A–B',Vbc:'Tensão B–C',Vca:'Tensão C–A',Van:'Tensão A–N',Vbn:'Tensão B–N',Vcn:'Tensão C–N',BkrTr:'Disparo',ReqRst:'Reset necessário',BkrLoc:'Bloqueio remoto',ThmTr:'Disparo térmico',ThmAlm:'Alarme térmico',OpHrsCnt:'Horas de operação',BkrOpCnt:'Operações',CtlFlt:'Falha de controle',I0Sum:'Corrente residual',ResV0:'Tensão residual',VTFlt:'Falha de TP',CTFlt:'Falha de TC'}
 const title=k=>labels[k]||k.replace(/^Ind/,'Entrada ').replace(/^DigOut/,'Saída ').replace(/^Prot/,'Proteção ').replace(/^Trip_/,'Disparo · ').replace(/^Dmd/,'Demanda · ')
-const tabs=['Medições','Digitais','Registradores','Tráfego']
+const tabs=['Medições','Digitais','Registradores','Tráfego','Eventos']
 let profiles,state,r,id='',tab=0,search='',base=0,timer,version=0,busy=false,editing=false
 const word=a=>r.words[a]??0
 function raw(f){return f.w===2?word(f.a)*65536+word(f.a+1):word(f.a)}
@@ -50,6 +50,7 @@ function list(){
   if($('list').innerHTML!==html)$('list').innerHTML=html||'<p>Nenhum dispositivo</p>'
 }
 function render(next,full){
+  if(JSON.stringify(r?.waves)!==JSON.stringify(next.selected?.waves))full=true
   state=next;r=state.selected;id=r?.id||''
   $('total').textContent=state.list.length
   $('health').textContent=state.list.filter(x=>x.online).length+' em escuta  ·  '+state.list.reduce((s,x)=>s+x.clients,0)+' conexões'
@@ -67,10 +68,13 @@ function render(next,full){
   }).join('')
   if(full){
     $('tabs').innerHTML=tabs.map((s,i)=>'<button class="'+(tab===i?'on':'')+'" data-tab="'+i+'">'+s+'</button>').join('')
-    $('controls').innerHTML=tab<2?'<input id="q" aria-label="Buscar tag" placeholder="Buscar tag ou endereço" value="'+esc(search)+'"><button id="reset">Zerar valores</button><span id="hits"></span>':tab===2?'<label>Início decimal</label><input type="number" id="base" min="0" max="65535" value="'+base+'"><button id="go">Ir</button><span>Palavras de 16 bits</span>':'<b id="req"></b><span>Últimos 80 pedidos · atualização automática</span>'
+    $('controls').innerHTML=tab<2?'<input id="q" aria-label="Buscar tag" placeholder="Buscar tag ou endereço" value="'+esc(search)+'"><button id="reset">Zerar valores</button><span id="hits"></span>':tab===2?'<label>Início decimal</label><input type="number" id="base" min="0" max="65535" value="'+base+'"><button id="go">Ir</button><span>Palavras de 16 bits</span>':tab===4?'<select id="queue" aria-label="Fila"><option value="0">Fila 1 · 64</option><option value="1">Fila 2 · 112</option></select><span id="qinfo"></span>':'<b id="req"></b><span>Últimos 80 pedidos · atualização automática</span>'
+    if($('queue'))$('queue').onchange=panel
     if($('q'))$('q').oninput=e=>{search=e.target.value;panel()}
     panel()
-  } else if(tab===3)panel()
+  } else if(tab>=3)panel()
+  else if(tab===0)updateLive()
+  else if(tab===2&&!$('panel').contains(document.activeElement)&&!$('panel').querySelector('[data-dirty]'))panel()
 }
 const loc=f=>f.w===2?f.a+'–'+(f.a+1):String(f.a)
 function entry(key,v,u=''){
@@ -87,7 +91,7 @@ function panel(){
       const k=f.key,v=value(f),coil=tab?f.a*16+f.bit:''
       if(!clean([title(k),k,loc(f),coil].join(' ')).includes(clean(search.trim())))continue
       const label='<b>'+esc(title(k))+'</b><small>'+k+'</small>'
-      rows.push(tab?[label,f.a+' / '+f.bit,coil,'<button class="switch '+(v?'enabled':'')+'" data-bit="'+k+'">'+(v?'1 · Ativo':'0 · Inativo')+'</button>']:[label,loc(f),'<code>'+raw(f)+'</code>',entry(k,String(v).replace('.',','),f.unit)])
+      rows.push(tab?[label,f.a+' / '+f.bit,coil,'<button class="switch '+(v?'enabled':'')+'" data-bit="'+k+'">'+(v?'1 · Ativo':'0 · Inativo')+'</button>']:[label,loc(f),'<code id="raw'+k+'">'+raw(f)+'</code>',entry(k,String(v).replace('.',','),f.unit)+' <button class="wave '+(r.waves[k]?'running':'')+'" data-wave="'+k+'">'+(r.waves[k]?(r.waves[k].mode==='sine'?'Senoide':'Rampa')+' · '+fmt(r.waves[k].period)+' s':'∿ Simular')+'</button>'])
     }
     $('hits').textContent=rows.length+' de '+fields.length+' sinais'
   }else if(tab===2){
@@ -96,16 +100,58 @@ function panel(){
       const v=word(a)
       rows.push([a,'0x'+v.toString(16).toUpperCase().padStart(4,'0'),'<code>'+v.toString(2).padStart(16,'0').match(/..../g).join(' ')+'</code>',entry(a,v)])
     }
+  }else if(tab===4){
+    const q=r.queues[+$('queue').value]
+    $('qinfo').textContent=q.pending+' na fila · '+q.acks+' lotes confirmados · '+q.clears+' limpezas'+(q.lost?' · Fila cheia, perda de eventos':'')
+    heads=['Hora local','Sinal','Endereço hex','Estado','Lote','Entrega']
+    rows=q.history.map(e=>[new Date(e.time).toLocaleTimeString('pt-BR',{hour12:false,fractionalSecondDigits:3,hour:'2-digit',minute:'2-digit',second:'2-digit'}),esc(e.key),'0x'+e.address.toString(16).toUpperCase(),e.value?'Ativo':'Inativo',e.seq??'—',e.stage])
   }else{
     heads=['Hora','ID','Função','Início','Qtd.','Resposta · hex']
     $('req').textContent=r.requests+' pedidos'
     rows=r.log.map(l=>[new Date(l.time).toLocaleTimeString('pt-BR'),l.uid,'FC '+String(l.fc).padStart(2,'0'),l.addr,l.qty,l.error?'Exceção '+l.error:'<code>'+l.hex+(l.hex.length===32?'…':'')+'</code>'])
   }
-  $('panel').innerHTML=rows.length?'<table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<div class="notice">'+(tab===3?'Aguardando leituras Modbus TCP de um cliente.':'Nenhum sinal encontrado.')+'</div>'
+  $('panel').innerHTML=rows.length?'<table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<div class="notice">'+(tab===4?'Altere um sinal em Digitais para gerar um evento.':tab===3?'Aguardando leituras Modbus TCP de um cliente.':'Nenhum sinal encontrado.')+'</div>'
 }
 function modal(html){
   $('form').innerHTML=html+'<p id="error" role="alert"></p>'
   $('popup').showModal()
+}
+function simulate(key){
+  const f=profiles[r.model].find(x=>x.key===key)
+  const current=r.waves[key],v=value(f),step=10**f.exp
+  const round=x=>Number((Math.round(x/step)*step).toFixed(6))
+  const delta=Math.max(step,Math.abs(v)*0.1)
+  const preset=key==='PFTot'?[0.8,1]:key==='Hz'?[59.8,60.2]:v?[round(v-delta),round(v+delta)]:[0,100*step]
+  const number=(name,label,x)=>'<label>'+label+'<input name="'+name+'" inputmode="decimal" required value="'+String(x).replace('.',',')+'"></label>'
+  modal('<h2>'+esc(title(key))+'</h2><small>'+key+' · '+esc(r.name)+' · passo '+fmt(step)+' '+f.unit+'</small>'+
+    '<label>Forma de onda<select name="mode"><option value="sine">Senoide</option><option value="ramp">Rampa crescente</option></select></label>'+
+    '<svg viewBox="0 0 360 72" id="curve" aria-label="Dois ciclos"><path d="M0 36 H360 M180 0 V72" stroke="#badcd4" stroke-dasharray="4 4"/><path id="trace" fill="none" stroke="#008669" stroke-width="2.5"/></svg>'+
+    '<div class="bar">'+number('min','Mínimo',current?.min??preset[0])+number('max','Máximo',current?.max??preset[1])+'</div>'+
+    number('period','Período (s)',current?.period??20)+
+    '<small>Ao parar, o valor manual volta. Aplicar outro valor encerra a simulação.</small>'+
+    '<div class="bar">'+(current?'<button type="button" id="endWave">Parar</button>':'')+'<button type="button" id="cancel">Cancelar</button><button class="primary">'+(current?'Atualizar':'Iniciar')+'</button></div>')
+  const form=$('form'),mode=form.elements.mode
+  mode.value=current?.mode||'sine'
+  mode.onchange=()=>$('trace').setAttribute('d',mode.value==='ramp'?'M0 63 L180 9 V63 L360 9':Array.from({length:121},(_,i)=>(i?'L':'M')+(i*3)+' '+(36+27*Math.cos(i*Math.PI/30))).join(' '))
+  mode.onchange()
+  if(current)$('endWave').onclick=()=>act('wave',{key,wave:null},'Valor manual restaurado')
+  form.onsubmit=e=>{
+    e.preventDefault()
+    const wave=Object.fromEntries(new FormData(form))
+    for(const k of ['min','max','period']){
+      if(!wave[k].trim())return $('error').textContent='Preencha todos os campos.'
+      wave[k]=Number(wave[k].replace(',','.'))
+    }
+    act('wave',{key,wave},'Simulação ativa · '+key)
+  }
+}
+function updateLive(){
+  for(const f of profiles[r.model]){
+    const el=$('v'+f.key)
+    if(!el||!r.waves[f.key])continue
+    $('raw'+f.key).textContent=raw(f)
+    if(document.activeElement!==el&&!el.dataset.dirty)el.value=String(value(f)).replace('.',',')
+  }
 }
 function configure(edit){
   editing=edit
@@ -130,6 +176,7 @@ function manage(){
     if(mode==='merge'||confirm('Substituir a bancada atual por '+cfg.length+' dispositivos?'))act(mode,{cfg})}catch{$('error').textContent='Arquivo JSON inválido.'}
   }
 }
+$('panel').oninput=e=>{e.target.dataset.dirty='1'}
 $('filter').oninput=list
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('#panel'))e.target.parentElement.querySelector('button').click();if(e.key==='Enter'&&e.target.id==='base')$('go').click()})
 document.addEventListener('click',e=>{
@@ -138,6 +185,7 @@ document.addEventListener('click',e=>{
   const d=b.dataset
   if(d.id&&!busy){tab=0;search='';base=0;poll(true,d.id);return}
   if(d.tab!=null||d.metric){tab=Number(d.tab||0);search=d.metric||'';render(state,true);$('panel').scrollTop=0;return}
+  if(d.wave)return simulate(d.wave)
   if(d.set){
     const s=$('v'+d.set).value.trim().replace(',','.'),value=Number(s)
     if(!s||!Number.isFinite(value))return toast('Informe um número válido.')
@@ -153,8 +201,8 @@ document.addEventListener('click',e=>{
     case 'cancel':$('popup').close();break
     case 'bench':if(confirm('Carregar a bancada local e substituir a atual?'))act('bench');break
     case 'del':if(confirm('Remover '+r.name+' e seus valores?'))act('delete');break
-    case 'reset':if(confirm('Zerar as medições e restaurar a identificação deste relé?'))act('reset');break
+    case 'reset':if(confirm('Parar as simulações, zerar medições e digitais e restaurar a identificação deste relé?'))act('reset');break
     case 'go':base=Math.min(65535,Math.max(0,Math.floor(Number($('base').value)||0)));$('base').value=base;panel();$('panel').scrollTop=0
   }
 })
-request('/profiles').then(data=>{profiles=data;poll(true);setInterval(()=>poll(),1500)}).catch(()=>$('offline').hidden=false)
+request('/profiles').then(data=>{profiles=data;poll(true);setInterval(()=>poll(),800)}).catch(()=>$('offline').hidden=false)

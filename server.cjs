@@ -23,9 +23,9 @@ function save(){
 }
 function state(id){
   const r=relays.find(r=>r.c.id===id)||relays[0]
-  return {list:relays.map(t=>t.status()),bench:fs.existsSync(bench),selected:r&&{...r.status(),words:{...r.defaults,...r.c.words},log:r.log}}
+  return {list:relays.map(t=>t.status()),bench:fs.existsSync(bench),selected:r&&{...r.status(),words:r.snapshot(),queues:r.queues.map(q=>q.info()),log:r.log}}
 }
-async function action({op,id,cfg,changes}){
+async function action({op,id,cfg,changes,key,wave}){
   let r=relays.find(t=>t.c.id===id)
   let skipped=0,added=0
   if(op==='merge'){
@@ -47,7 +47,7 @@ async function action({op,id,cfg,changes}){
   }else if(op==='add'||op==='edit'){
     if(op==='add'&&relays.length>=100)throw Error('Máximo de 100 relés.')
     if(op==='edit'&&!r)throw Error('Selecione o relé novamente.')
-    const newR=new Relay({...cfg,words:op==='edit'&&cfg.model===r.c.model?r.c.words:{},enabled:false})
+    const newR=new Relay({...cfg,waves:op==='edit'&&cfg.model===r.c.model?r.c.waves:{},words:op==='edit'&&cfg.model===r.c.model?r.c.words:{},enabled:false})
     if(relays.some(x=>!(op==='edit'&&x===r)&&x.c.ip===newR.c.ip&&x.c.port===newR.c.port))throw Error('Este IP e porta já estão em uso na bancada.')
     if(op==='edit'){
       const on=!!r.server
@@ -61,7 +61,8 @@ async function action({op,id,cfg,changes}){
   else if(op==='on')await r.start()
   else if(op==='off')await r.stop()
   else if(op==='change')r.change(changes)
-  else if(op==='reset')r.c.words={}
+  else if(op==='wave')r.wave(key,wave)
+  else if(op==='reset')r.change([],true)
   else throw Error('Ação desconhecida.')
   save()
   return {...state(id),added,skipped}

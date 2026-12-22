@@ -2,6 +2,26 @@ const net = require('node:net')
 const {randomUUID} = require('node:crypto')
 const profiles = require('./profiles.json')
 
+const {queues,clock}=require('./events.cjs')
+
+function waveConfig(model,key,spec){
+  const field=profiles[model].find(f=>f.key===key&&f.w)
+  if(!field||!spec)throw Error('Selecione uma medição.')
+  const {mode,min,max,period,start=Date.now()}=spec
+  if(!['sine','ramp'].includes(mode)||!(min<max)||!Number.isFinite(period)||period<1||period>86400||!Number.isSafeInteger(start))
+    throw Error('Use mínimo menor que máximo e período entre 1 e 86400 s.')
+  encode(field,min)
+  encode(field,max)
+  return {mode,min,max,period,start}
+}
+
+function sample({mode,min,max,period,start},now,step){
+  const t=(now-start)/(period*1000)
+  const phase=t-Math.floor(t)
+  const ratio=mode==='sine'?(1-Math.cos(2*Math.PI*phase))/2:phase
+  return Math.round((min+(max-min)*ratio)/step)*step
+}
+
 function config(input) {
   const {model,ip,port,unit,enabled} = input
   const name = String(input.name || '').trim()
@@ -14,11 +34,14 @@ function config(input) {
     if (!/^(0|[1-9]\d{0,4})$/.test(k) || +k>65535 || !Number.isInteger(v) || v<0 || v>65535) throw Error('Palavra inválida.')
     words[k]=v
   }
-  return {id:randomUUID(),name,model,ip,port,unit,enabled:enabled===true,words}
+  const waves={}
+  for(const [key,spec] of Object.entries(input.waves||{}))waves[key]=waveConfig(model,key,spec)
+  return {waves,id:randomUUID(),name,model,ip,port,unit,enabled:enabled===true,words}
 }
 
 function encode(field,value) {
   const {a,w,exp,key}=field
+  if(key==='PFTot'&&Math.abs(value)>1)throw Error('Fator de potência entre -1 e 1.')
   const signed=/^(kWTot|kVArTot|PFTot|kW[abc]|kVAr[abc])$/.test(key)
   const limit=2**(16*w-Number(signed))
   const x=value/10**exp, r=Math.round(x)
@@ -34,20 +57,46 @@ class Relay {
     this.sockets=new Set()
     this.server=null
     const m=this.c.model
+    this.queues=queues(m)
+    this.fields=profiles[m]
     this.defaults=m==='T87'?{6:256,8:0x1200,15:384,387:0x5438,388:0x3720,389:0x2020}:{15:716,716:m==='T40'?44:41}
   }
   resetStats(){ this.count=0; this.last=0; this.log=[]; this.error='' }
   get(a){return this.c.words[a]??this.defaults[a]??0}
-  change(changes) {
-    const words={...this.c.words}
+  wave(key,spec){
+    if(spec===null)delete this.c.waves[key]
+    else this.c.waves[key]=waveConfig(this.c.model,key,spec)
+  }
+  snapshot(now=Date.now()){
+    const words={...this.defaults,...this.c.words}
+    clock(now).forEach((v,i)=>words[i+2]=v)
+    for(const f of this.fields){
+      const spec=this.c.waves[f.key]
+      if(spec)Object.assign(words,encode(f,sample(spec,now,10**f.exp)))
+    }
+    if(this.c.model!=='T87'){
+      // The Series 40 EPO driver derives the displayed sign from TS126/TS127.
+      const pf=words[301]??0
+      words[336]=pf
+      words[264]=((words[264]??0)&~0x6000)|(pf&0x8000?0x2000:0x4000)
+    }
+    for(const q of this.queues)q.snapshot(words)
+    return words
+  }
+  change(changes,reset=false) {
+    const waves={...this.c.waves}
+    const words=reset?{}:{...this.c.words}
     for(const {key,value,address} of changes){
       if(address!==undefined){
         if(!Number.isInteger(address)||address<0||address>65535||!Number.isInteger(value)||value<0||value>65535)throw Error('Use inteiros de 0 a 65535.')
+        if((address>=2&&address<=5)||this.queues.some(q=>address>=q.base&&address<=q.base+32)||(address===336&&this.c.model!=='T87'))throw Error('Registrador automático.')
+        for(const f of this.fields)if(address>=f.a&&address<f.a+f.w)delete waves[f.key]
         words[address]=value
         continue
       }
       const f=profiles[this.c.model].find(t=>t.key===key)
       if(!f)throw Error('Tag inválida.')
+      delete waves[key]
       if(f.bit==null) Object.assign(words,encode(f,value))
       else {
         if(![0,1].includes(value))throw Error('Use 0 ou 1.')
@@ -55,27 +104,46 @@ class Relay {
         words[f.a]=value?before|mask:before&~mask
       }
     }
+    const seen=new Set(),time=Date.now()
+    for(const {a,bit,key} of this.fields){
+      if(bit==null)continue
+      const address=a*16+bit
+      if(seen.has(address)||!(((words[a]??this.defaults[a]??0)^this.get(a))&(1<<bit)))continue
+      seen.add(address)
+      for(const q of this.queues)q.push({address,key,time,value:(words[a]>>bit)&1})
+    }
+    this.c.waves=reset?{}:waves
     this.c.words=words
   }
   respond(frame) {
     const fc=frame[7],uid=frame[6], bits=fc===1||fc===2
     const addr=frame.length>=12?frame.readUInt16BE(8):0
     const qty=frame.length>=12?frame.readUInt16BE(10):0
-    const error=uid!==this.c.unit?11:![1,2,3,4].includes(fc)?1:
+    const target=this.queues.find(q=>q.base===addr)
+    const write=target&&(fc===6||fc===16)
+    const validWrite=fc===6?frame.length===12:frame.length===15&&qty===1&&frame[12]===2
+    const error=uid!==this.c.unit?11:write?(validWrite?0:3):![1,2,3,4].includes(fc)?1:
       frame.length!==12||!qty||qty>(bits?2000:125)?3:addr+qty>65536?2:0
-    const size=error?0:bits?Math.ceil(qty/8):qty*2
+    const size=error?0:write?3:bits?Math.ceil(qty/8):qty*2
     const out=Buffer.alloc(9+size)
     frame.copy(out,0,0,7)
     out.writeUInt16BE(out.length-6,4)
     out[7]=error?fc|128:fc
     out[8]=error||size
-    if(!error) for(let i=0;i<qty;i++){
-      const j=addr+i
-      if(bits)out[9+(i>>3)]|=((this.get(j>>4)>>(j%16))&1)<<(i%8)
-      else out.writeUInt16BE(this.get(j),9+i*2)
+    if(!error&&write){
+      target.write(frame.readUInt16BE(fc===6?10:13))
+      frame.copy(out,8,8,12)
+    }else if(!error){
+      if(!bits)for(const q of this.queues)if(addr<=q.base+32&&addr+qty>q.base)q.read()
+      const words=this.snapshot()
+      for(let i=0;i<qty;i++){
+        const j=addr+i
+        if(bits)out[9+(i>>3)]|=(((words[j>>4]??0)>>(j%16))&1)<<(i%8)
+        else out.writeUInt16BE(words[j]??0,9+i*2)
+      }
     }
     this.last=Date.now()
-    this.log.unshift({n:++this.count,time:this.last,fc,uid,addr,qty,error,hex:out.subarray(9,25).toString('hex')})
+    this.log.unshift({n:++this.count,time:this.last,fc,uid,addr,qty:write?1:qty,error,hex:write&&!error?frame.subarray(-2).toString("hex"):out.subarray(9,25).toString('hex')})
     if(this.log.length>80)this.log.pop()
     return out
   }
